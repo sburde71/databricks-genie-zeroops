@@ -1,0 +1,25 @@
+bundle:
+  name: genie_zeroops_autopilot
+
+include:
+  - resources/*.yml
+
+variables:
+  git_url:
+    description: Trusted repository for the processing and monitoring notebooks
+    # Set BUNDLE_VAR_git_url to your own trusted repository before deploying.
+  silver_pipeline_id:
+    description: Existing triggered Silver pipeline ID (must publish genie_zeroops.financial_dataops.silver_enriched_trades)
+    lookup:
+      pipeline: financial_trade_enrichment_pipeline
+  git_branch:
+    description: Reviewed Git branch executed by Bronze, Gold and monitoring tasks
+    default: main
+  business_date:
+    description: Default delivery date for the demo job
+    default: "2026-11-30"
+
+targets:
+  dev:
+    default: true
+    mode: development

@@ -1,0 +1,26 @@
+resources:
+  jobs:
+    financial_trade_completeness_monitor:
+      name: financial_trade_completeness_monitor
+      description: "Read-only check of Bronze trade volume after the processing job completes."
+      max_concurrent_runs: 1
+      git_source:
+        git_url: ${var.git_url}
+        git_provider: gitHub
+        git_branch: ${var.git_branch}
+      parameters:
+        - name: business_date
+          default: ${var.business_date}
+        - name: lookback_days
+          default: "7"
+        - name: minimum_ratio
+          default: "0.80"
+      tasks:
+        - task_key: validate_trade_completeness
+          notebook_task:
+            notebook_path: src/monitoring/validate_trade_completeness
+            source: GIT
+          max_retries: 0
+      tags:
+        project: genie-zeroops-autopilot
+        domain: financial-dataops
