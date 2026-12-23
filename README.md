@@ -2,6 +2,10 @@
 
 **Can a successful job leave 8,500 trades missing?** This lab builds a Lakeflow workflow, reproduces three incidents and tests how an independent completeness check catches a short delivery. All trades and securities are synthetic. Use an isolated Databricks workspace with Unity Catalog and an identity authorized to create these demo assets.
 
+[Watch the Genie ZeroOps walkthrough on YouTube](https://youtu.be/slz7WII6QDc) (1 h 40 min)
+
+Follow the lab from a healthy Lakeflow run through schema drift, duplicate security IDs and an incomplete trade delivery. See what Genie ZeroOps investigates and where a human reviews the recovery plan.
+
 ## What runs where
 
 | Stage | Implementation | Result |
